@@ -15,10 +15,21 @@ K = {r["imya"]: r for r in stroki_kopilki()}
 e = lambda x: html.escape(str(x), quote=True)
 
 
+def status(r, rolik):
+    if not rolik:
+        return "empty"
+    if r and r["st"] == "ok" and not (KOPILKA / f"{rolik}.mp4").exists():
+        print(f"{rolik}: в списке «ок», а файла работа/копилка/{rolik}.mp4 нет. Скопируй его туда.")
+        return "look"
+    if not r:
+        print(f"{rolik}: стоит в плане, а в списке копилки его нет. Имя должно совпадать буква в букву.")
+    return r["st"] if r else "look"
+
+
 def slot(d, kto, vremya, rolik, chast=""):
     r = K.get(rolik)
     return {"data": d.isoformat(), "den": WD[d.weekday()], "kto": kto, "vremya": vremya, "poyas": PERS[kto]["poyas"], "vid": "reel", "chast": chast,
-            "rolik": rolik, "status": r["st"] if r and (KOPILKA / f"{rolik}.mp4").exists() else "look" if rolik else "empty",
+            "rolik": rolik, "status": status(r, rolik),
             "podpis": P["podpisi"].get(rolik, ""), "zametka": "" if r or not rolik else "нет в списке копилки"}
 
 

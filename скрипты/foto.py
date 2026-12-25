@@ -23,15 +23,18 @@ def main():
         sys.exit(f"В работа/фото/задания.json нет «{imya}». Есть: {', '.join(vse)}")
     z = vse[imya]
     opora = [RABOTA / p for p in z.get("opora", [])]
-    for p in opora:
-        if not p.exists():
-            sys.exit(f"нет файла {p}")
     if "{{" in z["prompt"]:
         sys.exit("В промпте остались незаполненные поля {{...}}")
     out = D / f"{imya}.jpg"
     if "--pusk" not in sys.argv:
+        for p in opora:
+            if not p.exists():
+                print(f"Опоры ещё нет: {p}")
         print(f"{imya}\nопора: {z.get('opora', [])}\n{z['prompt']}\nНе запускал. Цена около $0,15.")
         return
+    for p in opora:
+        if not p.exists():
+            sys.exit(f"нет файла {p}")
     if out.exists():
         sys.exit(f"{out.name} уже есть. Для нового дубля переименуй старый.")
     d = {"prompt": z["prompt"], "num_images": 1, "aspect_ratio": z.get("format", "4:5"), "resolution": "2K", "output_format": "jpeg"}

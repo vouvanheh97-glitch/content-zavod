@@ -23,6 +23,11 @@ def cena_sekundy():
     return 0.04 if datetime.date.today() < datetime.date(2027, 1, 1) else 0.08
 
 
+def cena_strokoy(sekund):
+    c = sekund * cena_sekundy()
+    return f"Цена около ${c:.2f}" + (f", с 1 января 2027 будет ${sekund * 0.08:.2f}" if cena_sekundy() < 0.08 else "")
+
+
 def zapros(url, dannye=None, t=120):
     r = urllib.request.Request(url, json.dumps(dannye).encode() if dannye else None,
                                {"Authorization": "Key " + klyuch("fal"), "Content-Type": "application/json"})

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ролики в Instagram через Postiz по плану работа/слоты.json (собирает plan.py).
-  python3 скрипты/vykladka.py                    показать, что встанет, в Postiz ничего не уходит
+  python3 скрипты/vykladka.py                    показать, что уже стоит и что встанет, в Postiz ничего не уходит
   python3 скрипты/vykladka.py akkaunty           аккаунты в Postiz и их номера для настройки.json
   python3 скрипты/vykladka.py draft              черновики в календаре Postiz
   python3 скрипты/vykladka.py schedule           поставить на публикацию
@@ -101,6 +101,10 @@ def main():
     if not (RABOTA / "слоты.json").exists():
         sys.exit("Нет плана. Сначала python3 скрипты/plan.py")
     slots = [s for s in json.loads((RABOTA / "слоты.json").read_text(encoding="utf-8")) if a.s <= s["data"] <= a.po or s["data"].startswith(a.po)]
+    if not a.chto:
+        bez = sorted({s["kto"] for s in slots if s["status"] == "ok" and not PERS[s["kto"]].get("postiz")})
+        if bez:
+            print("Сначала подключи Postiz, пустое поле postiz у:", ", ".join(bez))
     for s in slots:
         key = f"{s['data']}-{s['kto']}" + (f"-{s['chast']}" if s["chast"] else "")
         at = datetime.fromisoformat(f"{s['data']}T{s['vremya']}").replace(tzinfo=ZoneInfo(s["poyas"]))
@@ -134,6 +138,11 @@ def main():
             print("пропуск ", tag, "не готов")
             continue
         if not a.chto:
+            if rec.get("rolik") == s["rolik"] and rec.get("at") == at.isoformat():
+                print("стоит   " if rec.get("mode") == "schedule" else "черновик", tag)
+                continue
+            if rec:
+                print("поменяется, сейчас там", rec.get("rolik"))
             print("встанет ", tag, "| метка ИИ: да |", s["podpis"] or "БЕЗ ПОДПИСИ")
             continue
         if not PERS[s["kto"]].get("postiz"):

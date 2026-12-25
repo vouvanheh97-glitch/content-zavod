@@ -7,7 +7,7 @@
 Журнал лежит рядом с выходом: <выход>.zapusk.json. Пока он есть, второй раз не снимаем."""
 import json, os, re, sys
 from pathlib import Path
-from obshchee import OCHERED, cena_sekundy, dlina, zalit, zapisat_tratu, zapros, zhdat
+from obshchee import OCHERED, cena_sekundy, cena_strokoy, dlina, zalit, zapisat_tratu, zapros, zhdat
 
 EP = "meta/muse-video-2/video-to-video"
 
@@ -37,7 +37,7 @@ def main():
     if "--zabrat" in sys.argv:
         return zhdat(zh, out) if zh.exists() else sys.exit("Журнала нет, забирать нечего.")
     if "--pusk" not in sys.argv:
-        print(f"{d:.1f} с, фото {len(foto)}. Цена около ${cena:.2f}: платим за секунды входа и выхода. Не запускал.")
+        print(f"{d:.1f} с, фото {len(foto)}. {cena_strokoy(2 * s)}. Платим за секунды входа и выхода. Не запускал.")
         return
     if zh.exists():
         sys.exit("Запуск уже был. Забрать: --zabrat. Для нового дубля дай другое имя выхода.")

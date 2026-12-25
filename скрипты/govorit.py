@@ -7,7 +7,7 @@
 Пути от папки ролика. Снимаем с нуля по фото. Поле "video" ставим, только если переделываем готовый ролик: цена вдвое выше."""
 import json, re, sys
 from pathlib import Path
-from obshchee import OCHERED, cena_sekundy, zalit, zapisat_tratu, zapros, zhdat
+from obshchee import OCHERED, cena_sekundy, cena_strokoy, zalit, zapisat_tratu, zapros, zhdat
 
 EP = "meta/muse-video-2/"
 
@@ -48,7 +48,7 @@ def main():
         zapisat_tratu(f"говорящий {d.name}", cena)
         print("запущен", o["request_id"], flush=True)
     elif "--zabrat" not in sys.argv:
-        print(f"{z['sekund']} с, кадров {len(kadry)}, голосов {len(golosa)}, видео {len(video)}. Цена около ${cena:.2f}. Не запускал.")
+        print(f"{z['sekund']} с, кадров {len(kadry)}, голосов {len(golosa)}, видео {len(video)}. {cena_strokoy(z['sekund'] * (2 if video else 1))}. Не запускал.")
         return
     if not zh.exists():
         sys.exit("Журнала нет, забирать нечего.")

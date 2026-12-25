@@ -2,8 +2,9 @@
 """Надпись поверх готового ролика через Remotion.
   python3 скрипты/nadpis.py работа/надписи/<ролик>.json [--kadry 0-89] [--out путь.mp4]
 json: {"video": "../копилка/чистые/<ролик>.mp4", "audio": "../копилка/чистые/<ролик>.mp4", "size": 56, "y": 275, "text": [[0, 60, "Первая строка|вторая строка"]]}
-Пути от папки json. Строка в text: [с, по, "слова", y, x середины, размер], последние три по желанию, кадр 1080x1920.
+Пути от папки json. Строка в text: [с, по, "слова", y, x середины, размер], с и по в секундах, последние три по желанию, кадр 1080x1920. Знак | переносит строку.
 Надпись появляется и убирается резко. Remotion рисует только буквы на прозрачном фоне, на ролик их кладёт ffmpeg: картинка не портится. Звук aac не пережимаем.
+--kadry считает в кадрах, кусок ложится отдельно, с хвостом «-проба».
 Без --out кладёт в работа/надписи/готово/. В копилку переносим после «ок» человека.
 Поле font: "kino" это титры как в кино (Prata), без него обычный белый (Geologica). Поле ten: сила тени, 1 обычная, больше для светлого фона.
 Поле sleva: левый край строк, без него по центру. Поле brosok: слово, которое герой берёт пальцами и выкидывает: {"t": "слово", "x": правый край, "y": верх, "put": [[кадр, сдвиг x, сдвиг y], ...]}.
@@ -16,7 +17,10 @@ def probe(f, s, e): return subprocess.run(["ffprobe", "-v", "error", "-select_st
 fr, n = probe(P(j["video"]), "v:0", "r_frame_rate,nb_frames"); x, y = map(int, fr.split("/")); fps = x / y
 au = probe(P(j["audio"]), "a:0", "codec_name")[0]
 if not au and not j.get("nemoi"): raise SystemExit(f"Нет звука в источнике: {j['audio']}. Укажи audio со звуком. Ролик немой специально: добавь в json \"nemoi\": true.")
-name = os.path.splitext(os.path.basename(a.json))[0]; out = os.path.abspath(a.out) if a.out else os.path.join(KOREN, "работа", "надписи", "готово", f"{name}.mp4")
+for t in j["text"]:
+    for stroka in t[2].split("|"):
+        if len(stroka) * (t[5] if len(t) > 5 else j.get("size", 52)) * 0.6 > 1040: print(f"Строка может не влезть в кадр, перенеси знаком | или уменьши size: {stroka}")
+name = os.path.splitext(os.path.basename(a.json))[0]; out = os.path.abspath(a.out) if a.out else os.path.join(KOREN, "работа", "надписи", "готово", f"{name}{'-проба' if a.kadry else ''}.mp4")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with tempfile.TemporaryDirectory() as t:
     pub = os.path.join(t, "public"); os.mkdir(pub); [shutil.copy(os.path.join(KOREN, "шрифты", f), pub) for f in ("Geologica.ttf", "Prata.ttf")]
