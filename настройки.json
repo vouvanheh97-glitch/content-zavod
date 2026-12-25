@@ -1,0 +1,12 @@
+{
+ "_": "Одна точка входа по настройкам. Заполняет Claude вместе с тобой на первом запуске. Ключей здесь нет, они лежат в ~/.content_zavod/.",
+ "nisha": "",
+ "strana": "",
+ "yazyk": "ru",
+ "yazyk_v_promptah": "Russian",
+ "kto_govorit_da": "",
+ "kanal": "",
+ "brend": {"nazvanie": "", "ssylka": "", "gde_pokazyvaem": ""},
+ "plan": {"s": "", "po": "", "dni": ["Пн", "Вт", "Ср", "Чт", "Пт"]},
+ "personazhi": []
+}

@@ -1,0 +1,9 @@
+numpy
+scipy
+pillow
+soundfile
+librosa
+opencv-python-headless
+faster-whisper
+ultralytics
+yt-dlp

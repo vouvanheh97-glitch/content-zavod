@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Календарь и копилка роликов</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#14171a,#f1f3f5);--dim:light-dark(#5b636b,#a4adb6);--line:light-dark(#dde2e7,#2a3036);--acc:light-dark(#0b6b50,#63d3ae)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:24px 16px}h1{font-size:34px;margin:0}h2{font-size:20px;margin:2px 0 6px}h3{margin:28px 0 8px}small,.dim{color:var(--dim);font-weight:400;font-size:13px}
+.day{display:grid;grid-template-columns:80px repeat({{N}},minmax(0,1fr));gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.c{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;overflow-wrap:anywhere}.c.empty{border-style:dashed;color:var(--dim)}
+.st{font-size:13px;font-weight:600;color:light-dark(#a04a00,#ffb469)}.ok .st,.st.ok{color:var(--acc)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.f button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}.f button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+#k{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:24px 36px}article{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}article[hidden]{display:none}
+.play{padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:9/16;width:100%}.play img{width:100%;height:100%;object-fit:cover;display:block}.net{color:#fff;display:grid;place-items:center;font-size:13px}
+p{margin:0}dl{font-size:14px;margin:8px 0 0}dt{color:var(--dim)}dd{margin:0 0 6px}
+dialog{border:0;padding:0;background:#000;border-radius:14px}dialog::backdrop{background:#000c}dialog video{display:block;height:88vh;max-width:96vw}
+@media(max-width:700px){.day{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Календарь и копилка</h1><p class="dim">Время местное, по городу персонажа. В выкладку идут только готовые.</p></header>
+<main><h2>Календарь</h2>{{KAL}}<h2 style="margin-top:44px">Копилка</h2><div class="f">{{KNOPKI}}</div><div id="k">{{KARTY}}</div></main>
+<dialog><video controls playsinline></video></dialog>
+<script>
+const d=document.querySelector('dialog'),v=d.querySelector('video');
+document.querySelector('.f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;document.querySelectorAll('.f button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('article').forEach(a=>a.hidden=!!b.dataset.k&&a.dataset.who!==b.dataset.k)};
+document.getElementById('k').onclick=ev=>{const b=ev.target.closest('button.play');if(!b)return;v.src=b.dataset.v;d.showModal();v.play().catch(()=>{})};
+d.onclick=ev=>{if(ev.target===d)d.close()};d.onclose=()=>{v.pause();v.removeAttribute('src')};
+</script></body></html>

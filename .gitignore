@@ -1,0 +1,13 @@
+# Твоя работа: персонажи, рилсы, ролики, траты. На GitHub не уходит, пока сам не решишь.
+работа/
+# Окружения и ключи
+.venv/
+node_modules/
+remotion/public/
+*.pt
+__pycache__/
+.env
+*.key
+.DS_Store
+ветки.local.json
+.claude/settings.local.json
