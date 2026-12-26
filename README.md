@@ -26,22 +26,21 @@
 
 ## Начать
 
-Здесь образец. Claude сделает тебе свою копию, работать будешь в ней, этот репозиторий не меняется.
+Здесь образец. Скачиваешь его себе и работаешь в своей папке, этот репозиторий не меняется. Аккаунт GitHub не нужен.
 
-1. Прими приглашение на GitHub, оно придёт на почту.
-2. Поставь приложение [Claude](https://claude.com/download).
-3. Создай в домашней папке пустую папку `content-zavod` и открой её в приложении, вкладка Code.
-4. Вставь это первым сообщением:
+1. Поставь приложение [Claude](https://claude.com/download).
+2. Создай в домашней папке пустую папку `content-zavod` и открой её в приложении, вкладка Code.
+3. Вставь это первым сообщением:
 
 ```text
 Начинаем работать, подними ветки.
 
-Мы в пустой папке, здесь будет мой контент-завод. Образец: https://github.com/vouvanheh97-glitch/content-zavod, доступ к нему у меня есть.
+Мы в пустой папке, здесь будет мой контент-завод. Образец: https://github.com/vouvanheh97-glitch/content-zavod
 
-1. Проверь, стоят ли Homebrew, gh, ffmpeg, node и Python 3.11. Чего нет, поставь сам или скажи, что мне сделать руками.
-2. В GitHub я войду сам, дай команду для терминала.
-3. Сделай мою закрытую копию образца на моём GitHub и скачай её прямо в эту папку. Сам образец не меняй.
-4. Прочитай CLAUDE.md, АРХИТЕКТУРА.md и .claude/skills/start/SKILL.md. Ты мастер: создай остальные пять веток, назови их как написано в АРХИТЕКТУРА.md и веди меня дальше по шагам.
+1. Скачай образец прямо в эту папку и отвяжи её от образца: bash скрипты/svoya_kopiya.sh. Дальше это моя папка.
+2. Прочитай CLAUDE.md, АРХИТЕКТУРА.md и .claude/skills/start/SKILL.md. Ты мастер: создай остальные пять веток, назови их как написано в АРХИТЕКТУРА.md.
+3. Проверь, стоят ли Homebrew, ffmpeg, node и Python 3.11. Чего нет, поставь сам или скажи, что мне сделать руками.
+4. Веди меня дальше по шагам.
 
 Платного без моего слова не запускай.
 ```
@@ -50,15 +49,16 @@
 <summary>Команды для Claude, если нужны</summary>
 
 ```bash
-brew install gh ffmpeg node python@3.11
-gh auth login          # это делает человек
-gh repo create content-zavod --private --template vouvanheh97-glitch/content-zavod
-gh repo clone content-zavod .
+git clone https://github.com/vouvanheh97-glitch/content-zavod.git .
+bash скрипты/svoya_kopiya.sh
+brew install ffmpeg node python@3.11
 ```
 
-Копия на GitHub появляется через несколько секунд, пустая скачалась, повтори. Папка не пустая и `clone` отказал: `git init -b main`, `git remote add origin <адрес копии>`, `git fetch`, `git checkout main`.
+Папка не пустая и `clone` отказал: `git init -b main`, `git remote add origin https://github.com/vouvanheh97-glitch/content-zavod.git`, `git fetch`, `git checkout main`, потом `svoya_kopiya.sh`.
 
-Нет доступа к GitHub: попроси архив, распакуй в эту папку и начни с пункта 4 сообщения.
+Нет git: `xcode-select --install`, окно подтверждает человек.
+
+Хочешь хранить свою копию на своём GitHub, скажи Claude: «сделай мне закрытый репозиторий и отправь туда завод».
 </details>
 
 ## Что будет дальше
